@@ -17,7 +17,7 @@ public class GlobalExceptionHandler {
 	}
 
 	@ExceptionHandler(InvalidCredentialsException.class)
-	@ResponseStatus(HttpStatus.UNAUTHORIZED)
+	@ResponseStatus(HttpStatus.UNAUTHORIZED)		//401 Unauthorized
 	public String handleInvalidCredentials(InvalidCredentialsException ex) {
 		return ex.getMessage();
 	}
