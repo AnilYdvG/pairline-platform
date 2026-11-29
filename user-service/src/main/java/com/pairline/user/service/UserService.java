@@ -16,11 +16,13 @@ import com.pairline.user.web.UserResponse;
 public class UserService {
 
 	private final UserRepository userRepository;
+	private final JwtService jwtService;
 	private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
 	// Spring passes in the repository automatically (constructor injection
-	public UserService(UserRepository userRepository) {
+	public UserService(UserRepository userRepository, JwtService jwtService) {
 		this.userRepository = userRepository;
+		this.jwtService=jwtService;
 	}
 
 	public UserResponse register(RegisterRequest request) {
@@ -47,7 +49,35 @@ public class UserService {
 				|| !passwordEncoder.matches(request.password(), found.get().getPasswordHash())) {
 			throw new InvalidCredentialsException();
 		}
-		// accessToken stays empty until PAIR-6 adds JWT
-		return new LoginResponse("", "Bearer", 0L);
+		// accessToken stays empty until PAIR-12 adds JWT
+		String token = jwtService.createToken(found.get().getEmail());
+		return new LoginResponse(token, "Bearer", jwtService.expirationSeconds());
 	}
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
