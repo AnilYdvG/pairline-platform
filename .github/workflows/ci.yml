@@ -37,5 +37,5 @@ jobs:
       - name: Build and test
         env:
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
-		  JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
         run: mvn -B verify
